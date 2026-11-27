@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thư mời xem phim Trại giam hạnh phúc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Dancing+Script:wght@600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17607f;--text:#2d5a70;--muted:#4f7488;--sky:#4a9bc4;--deep:#2a6f94;--card:rgba(255,255,255,.66);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#e3f2fb;color:var(--text);font-family:'Nunito','Segoe UI',Arial,sans-serif;overflow-x:hidden}
+body.locked{height:100vh;overflow:hidden}
+.script{font-family:'Dancing Script','Segoe Script',cursive;color:var(--ink)}
+.serif{font-family:'Playfair Display',Georgia,serif;color:var(--ink);text-transform:uppercase}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,#d6edf9,#eaf6fc 50%,#cfe8f6)}
+.bg i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.75;animation:drift 18s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:360px;height:360px;background:#9fd0ea;left:-120px;top:-60px}
+.bg i:nth-child(2){width:300px;height:300px;background:#bfe1f3;right:-100px;top:30%;animation-delay:-6s}
+.bg i:nth-child(3){width:380px;height:380px;background:#8cc6e4;left:-140px;top:62%;animation-delay:-12s}
+.bg i:nth-child(4){width:260px;height:260px;background:#fff;right:10%;top:8%;opacity:.9;animation-delay:-3s}
+@keyframes drift{to{transform:translate(50px,40px) scale(1.15)}}
+.wrap{position:relative;z-index:1;max-width:430px;margin:0 auto;padding:56px 22px 72px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:30px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.card{width:100%;background:var(--card);border:1px solid rgba(255,255,255,.95);border-radius:26px;box-shadow:0 10px 30px rgba(42,111,148,.14);backdrop-filter:blur(6px)}
+.lab{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.ico{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(42,111,148,.12)}
+.float{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+#cover{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:40px 24px;background:linear-gradient(180deg,#cfe9f7,#eaf6fc 55%,#bfe0f2);transition:transform 1s cubic-bezier(.7,0,.2,1),opacity .8s}
+#cover.gone{transform:translateY(-100%);opacity:0;pointer-events:none}
+#cover>*:not(.env){opacity:0;animation:up .9s ease forwards}
+#cover>:nth-child(3){animation-delay:.2s}#cover>:nth-child(4){animation-delay:.4s}#cover>:nth-child(5){animation-delay:.6s}#cover>:nth-child(6){animation-delay:.8s}#cover>:nth-child(7){animation-delay:1s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.env{position:relative;width:132px;height:92px;margin-bottom:18px;perspective:600px;animation:bob 3.4s ease-in-out infinite}
+.env>div{position:absolute;inset:0}
+.env .back{background:var(--sky);border-radius:8px}
+.env .letter{inset:8px 12px auto;height:70px;background:#fff;border-radius:6px;transition:transform .6s .35s}
+.env .front{background:#6fb3d6;border-radius:8px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.env .flap{background:var(--deep);border-radius:8px 8px 0 0;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .55s,z-index 0s .25s;z-index:4}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .letter{transform:translateY(-44px)}
+.btn{margin-top:16px;border:0;cursor:pointer;padding:15px 38px;border-radius:999px;background:linear-gradient(135deg,#2a8ab5,#17607f);color:#fff;font:700 14px 'Nunito',sans-serif;letter-spacing:3px;box-shadow:0 8px 22px rgba(23,96,127,.35);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 8px 34px rgba(23,96,127,.6);transform:scale(1.05)}}
+.cal{padding:22px 18px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);margin-top:8px}
+.grid div{height:38px;display:flex;align-items:center;justify-content:center;font-size:14px;position:relative}
+.grid .w{font-weight:700;color:var(--ink);font-size:12px}
+.grid .hit{color:#fff;font-weight:700}
+.grid .hit svg{position:absolute;width:40px;height:40px;animation:beat 1.4s ease-in-out infinite}
+.grid .hit span{position:relative}
+@keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.22)}40%{transform:scale(1.05)}}
+.map{position:relative;width:100%;height:210px;border-radius:26px;overflow:hidden;background:#d9ecf7;border:1px solid #fff;box-shadow:0 10px 30px rgba(42,111,148,.14)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{animation:drop 1.1s cubic-bezier(.3,1.6,.5,1) both}
+.rv:not(.in) .pin{animation:none;opacity:0}
+.ripple{transform-origin:171px 128px;animation:rip 2.4s ease-out infinite}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+@keyframes rip{from{transform:scale(.3);opacity:.7}to{transform:scale(2.4);opacity:0}}
+.maplink{position:absolute;left:12px;bottom:12px;padding:11px 16px;border-radius:12px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(42,111,148,.2)}
+.cd{display:flex;width:100%;margin-top:8px}
+.cd div{flex:1}.cd b{display:block;font-size:30px;color:var(--deep);font-variant-numeric:tabular-nums}.cd small{font-size:12px;color:var(--muted)}
+.snd{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.88);box-shadow:0 6px 18px rgba(42,111,148,.25);display:none;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.snd.show{display:flex}
+.snd .x{display:none}.snd.off .x{display:block}.snd.off .o{display:none}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;width:max-content;max-width:calc(100vw - 32px);background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 24px rgba(42,111,148,.28);font-size:13px;line-height:1.4;color:var(--text);display:none;align-items:center;gap:10px}
+.toast.show{display:flex}
+.toast a{flex:none;padding:8px 12px;border-radius:999px;background:linear-gradient(135deg,#2a8ab5,#17607f);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.toast button{flex:none;border:0;background:none;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;padding:0 2px}
+.tw{animation:tw 2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2;transform:scale(.6)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#cover>*{opacity:1}}
+</style>
+</head>
+<body class="locked">
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<section id="cover">
+<div class="env" id="env" aria-hidden="true"><div class="back"></div><div class="letter"></div><div class="front"></div><div class="flap"></div></div>
+<div class="script" style="font-size:30px">Thư mời</div>
+<button class="btn" id="open" type="button">MỞ THƯ</button>
+</section>
+
+<button class="snd" id="snd" type="button" aria-label="Bật/tắt nhạc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17607f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><g class="o"><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></g><g class="x"><path d="M16 9l5 6M21 9l-5 6"/></g></svg></button>
+
+<main class="wrap">
+<header class="rv" style="position:relative;width:100%;padding:8px 0">
+<svg class="float" width="64" height="64" viewBox="0 0 64 64" style="position:absolute;left:-6px;top:-22px;transform:rotate(-14deg)" aria-hidden="true"><g transform="rotate(-12 32 20)"><rect x="6" y="10" width="52" height="12" rx="3" fill="#e8f5fc" stroke="#2a6f94" stroke-width="2.5"/><path d="M16 10l-6 12M30 10l-6 12M44 10l-6 12M58 10l-6 12" stroke="#2a6f94" stroke-width="4"/></g><rect x="6" y="26" width="52" height="32" rx="4" fill="#2a6f94"/><rect x="12" y="32" width="22" height="3" rx="1.5" fill="#cfe8f6"/><rect x="12" y="40" width="34" height="3" rx="1.5" fill="#cfe8f6"/></svg>
+<svg class="float" width="60" height="52" viewBox="0 0 64 56" style="position:absolute;right:-4px;top:-18px;animation-delay:-2s" aria-hidden="true"><rect x="4" y="14" width="56" height="38" rx="8" fill="#4a9bc4"/><rect x="18" y="6" width="22" height="12" rx="4" fill="#3b86ae"/><circle cx="32" cy="33" r="13" fill="#e8f5fc"/><circle cx="32" cy="33" r="8" fill="#2a6f94"/><circle cx="32" cy="33" r="3" fill="#9bd0ea"/><circle cx="52" cy="22" r="2.5" fill="#e8f5fc"/></svg>
+<div class="script" style="font-size:28px;margin-top:34px">Thư mời xem phim</div>
+<div class="serif" style="font-weight:800;font-size:40px;line-height:1.15;margin:4px 0 8px">Trại giam<br>hạnh phúc</div>
+</header>
+
+<section class="card rv" style="height:310px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden">
+<svg class="tw" width="18" height="18" viewBox="0 0 24 24" style="position:absolute;left:28px;top:30px" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#7fbad9"/></svg>
+<svg class="tw" width="14" height="14" viewBox="0 0 24 24" style="position:absolute;right:34px;top:60px;animation-delay:-1s" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#7fbad9"/></svg>
+<div style="display:flex;align-items:flex-end;gap:6px">
+<svg class="float" width="92" height="92" viewBox="0 0 64 64" aria-hidden="true"><circle cx="20" cy="18" r="8" fill="#fff6d8" stroke="#e5cd8c"/><circle cx="32" cy="13" r="9" fill="#fff6d8" stroke="#e5cd8c"/><circle cx="44" cy="18" r="8" fill="#fff6d8" stroke="#e5cd8c"/><path d="M12 24h40l-5 36H17z" fill="#e8f5fc" stroke="#2a6f94" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 26l2 32M32 26v32M40 26l-2 32" stroke="#4a9bc4" stroke-width="4"/></svg>
+<svg class="float" width="104" height="70" viewBox="0 0 104 70" style="animation-delay:-1.5s" aria-hidden="true"><path d="M6 8h92a4 4 0 014 4v12a8 8 0 000 16v12a4 4 0 01-4 4H6a4 4 0 01-4-4V40a8 8 0 000-16V12a4 4 0 014-4z" transform="translate(0 4)" fill="#4a9bc4"/><path d="M70 14v48" stroke="#e8f5fc" stroke-width="2.5" stroke-dasharray="5 5" transform="translate(0 0)"/><rect x="16" y="26" width="42" height="5" rx="2.5" fill="#e8f5fc"/><rect x="16" y="38" width="30" height="5" rx="2.5" fill="#e8f5fc"/></svg>
+</div>
+<div class="lab">Beta Cinemas · Xuân Thủy</div>
+</section>
+
+<section class="rv" style="width:100%;display:flex;justify-content:space-around">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17607f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div class="lab">Ngày</div><div style="font-size:21px;font-weight:700;color:var(--deep);line-height:1.3">Thứ Sáu<br>27.11.2026</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17607f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="lab">Giờ</div><div style="font-size:21px;font-weight:700;color:var(--deep)">20:30</div></div>
+</section>
+
+<section class="card cal rv">
+<div class="serif" style="font-size:19px;text-transform:none;padding-bottom:10px;border-bottom:2px solid var(--ink)">Tháng 11 / 2026</div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="rv" style="display:flex;flex-direction:column;align-items:center;gap:8px">
+<div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17607f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+<div class="lab">Địa điểm</div>
+<div class="serif" style="font-size:22px;text-transform:none">Beta Cinemas Xuân Thủy</div>
+<div style="font-size:14px;line-height:1.6;color:var(--muted);max-width:310px">AEON Xuân Thủy - Mipec Building, số 122 - 124 Xuân Thủy, Phường Nghĩa Đô, TP Hà Nội</div>
+</section>
+
+<section class="map rv" aria-label="Bản đồ minh hoạ">
+<svg viewBox="0 0 342 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 150L350 62M120 -10L190 220M-10 42L350 126" stroke="#fff" stroke-width="12" fill="none"/><path d="M62 -10L10 220M262 -10L336 220" stroke="#c4def0" stroke-width="7" fill="none"/><rect x="214" y="22" width="60" height="38" rx="8" fill="#c2e0cf"/><circle class="ripple" cx="171" cy="128" r="14" fill="#2a6f94"/><g class="pin"><path d="M171 70c-13 0-23 10-23 23 0 17 23 40 23 40s23-23 23-40c0-13-10-23-23-23z" fill="#17607f"/><circle cx="171" cy="93" r="8" fill="#fff"/></g></svg>
+<a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=AEON+Xuan+Thuy+Mipec+Building+122+Xuan+Thuy+Ha+Noi">Mở trong Maps</a>
+</section>
+
+<section class="card rv" style="padding:30px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative">
+<svg class="tw" width="16" height="16" viewBox="0 0 24 24" style="position:absolute;left:46px;top:30px" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#7fbad9"/></svg>
+<svg class="tw" width="12" height="12" viewBox="0 0 24 24" style="position:absolute;right:50px;top:22px;animation-delay:-.8s" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#7fbad9"/></svg>
+<div class="script" style="font-size:36px">Let’s go!</div>
+<div id="sub" style="font-size:14px;font-style:italic;color:var(--muted)">Đếm ngược thời gian</div>
+<div class="cd"><div><b id="d">0</b><small>Ngày</small></div><div><b id="h">0</b><small>Giờ</small></div><div><b id="m">0</b><small>Phút</small></div><div><b id="s">0</b><small>Giây</small></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+  var g=document.getElementById('grid'),h='';
+  ['T2','T3','T4','T5','T6','T7','CN'].forEach(function(x){h+='<div class="w">'+x+'</div>';});
+  for(var i=0;i<6;i++)h+='<div></div>';
+  for(var d=1;d<=30;d++){
+    h+= d===27 ? '<div class="hit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#17607f" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/></svg><span>27</span></div>' : '<div>'+d+'</div>';
+  }
+  g.innerHTML=h;
+
+  var target=new Date('2026-11-27T20:30:00+07:00').getTime();
+  function tick(){
+    var t=Math.max(0,target-Date.now());
+    document.getElementById('d').textContent=Math.floor(t/864e5);
+    document.getElementById('h').textContent=Math.floor(t%864e5/36e5);
+    document.getElementById('m').textContent=Math.floor(t%36e5/6e4);
+    document.getElementById('s').textContent=Math.floor(t%6e4/1e3);
+    if(t===0)document.getElementById('sub').textContent='Đến giờ rồi, gặp nhau nhé!';
+  }
+  tick();setInterval(tick,1000);
+
+  var els=document.querySelectorAll('.rv');
+  var io='IntersectionObserver' in window ? new IntersectionObserver(function(en){
+    en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.18}) : null;
+  function watch(){els.forEach(function(el,i){ if(io){el.style.transitionDelay=(i%2?.08:0)+'s';io.observe(el);} else el.classList.add('in'); });}
+
+  /* Nhạc nền YouTube: nạp sẵn video ở chế độ tắt tiếng ngay khi mở trang (trình duyệt luôn cho phép),
+     rồi khi khách bấm "MỞ THIỆP" mới bật tiếng. Cách này không bị chặn tự phát. */
+  var VID='TYry8SmbwBo',wanted=false,playing=false,failTimer,
+      sndBtn=document.getElementById('snd'),toast=document.getElementById('toast');
+  var mus=document.createElement('div');
+  mus.setAttribute('aria-hidden','true');
+  mus.style.cssText='position:fixed;right:0;bottom:0;width:200px;height:200px;opacity:.01;pointer-events:none;overflow:hidden;z-index:-1';
+  var q='autoplay=1&mute=1&loop=1&playlist='+VID+'&playsinline=1&controls=0&rel=0&enablejsapi=1';
+  if(location.protocol.indexOf('http')===0)q+='&origin='+encodeURIComponent(location.origin);
+  mus.innerHTML='<iframe id="yt" src="https://www.youtube.com/embed/'+VID+'?'+q+'" title="Nhạc nền - Quiet Morning" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0"></iframe>';
+  document.body.appendChild(mus);
+  var yt=document.getElementById('yt');
+  function cmd(f,args){
+    try{yt.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:args||[]}),'*');}catch(e){}
+  }
+  function showToast(msg){
+    if(!wanted)return;
+    if(msg)toast.firstChild.textContent=msg;
+    toast.classList.add('show');
+  }
+  document.getElementById('toastx').addEventListener('click',function(){toast.classList.remove('show');});
+  /* nhận trạng thái từ trình phát */
+  yt.addEventListener('load',function(){
+    try{yt.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*');}catch(e){}
+  });
+  addEventListener('message',function(e){
+    if(e.source!==yt.contentWindow||typeof e.data!=='string')return;
+    var d;try{d=JSON.parse(e.data);}catch(x){return;}
+    var st=null;
+    if(d.event==='onStateChange')st=d.info;
+    else if(d.event==='infoDelivery'&&d.info&&typeof d.info.playerState==='number')st=d.info.playerState;
+    if(d.event==='onError'){showToast('YouTube không cho phát video này khi nhúng vào thiệp.');return;}
+    if(st===null)return;
+    playing=(st===1);
+    if(playing&&wanted)toast.classList.remove('show');
+    if(st===0&&wanted)startMusic();
+  });
+  /* bật tiếng: gửi lệnh nhiều lần để chắc chắn trình phát đã nhận */
+  function startMusic(){
+    var go=function(){cmd('setVolume',[100]);cmd('unMute');cmd('playVideo');};
+    go();setTimeout(go,600);setTimeout(go,1800);
+  }
+  function setSound(on){
+    wanted=on;
+    sndBtn.classList.toggle('off',!on);
+    clearTimeout(failTimer);
+    if(on){
+      startMusic();
+      failTimer=setTimeout(function(){if(!playing)showToast('Trình duyệt này chưa phát được nhạc nền.');},7000);
+    }else{
+      toast.classList.remove('show');
+      cmd('pauseVideo');
+    }
+  }
+  sndBtn.addEventListener('click',function(){setSound(!wanted);});
+
+  var cover=document.getElementById('cover'),env=document.getElementById('env');
+  document.getElementById('open').addEventListener('click',function(){
+    sndBtn.classList.add('show');
+    setSound(true);
+    env.classList.add('open');
+    setTimeout(function(){
+      cover.classList.add('gone');
+      document.body.classList.remove('locked');
+      window.scrollTo(0,0);
+      setTimeout(watch,500);
+    },900);
+  });
+})();
+</script>
+</body>
+</html>
