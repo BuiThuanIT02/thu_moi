@@ -62,13 +62,6 @@ body.locked{height:100vh;overflow:hidden}
 .maplink{position:absolute;left:12px;bottom:12px;padding:11px 16px;border-radius:12px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(42,111,148,.2)}
 .cd{display:flex;width:100%;margin-top:8px}
 .cd div{flex:1}.cd b{display:block;font-size:30px;color:var(--deep);font-variant-numeric:tabular-nums}.cd small{font-size:12px;color:var(--muted)}
-.snd{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.88);box-shadow:0 6px 18px rgba(42,111,148,.25);display:none;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.snd.show{display:flex}
-.snd .x{display:none}.snd.off .x{display:block}.snd.off .o{display:none}
-.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;width:max-content;max-width:calc(100vw - 32px);background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 24px rgba(42,111,148,.28);font-size:13px;line-height:1.4;color:var(--text);display:none;align-items:center;gap:10px}
-.toast.show{display:flex}
-.toast a{flex:none;padding:8px 12px;border-radius:999px;background:linear-gradient(135deg,#2a8ab5,#17607f);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
-.toast button{flex:none;border:0;background:none;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;padding:0 2px}
 .tw{animation:tw 2s ease-in-out infinite}
 @keyframes tw{50%{opacity:.2;transform:scale(.6)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#cover>*{opacity:1}}
@@ -82,8 +75,6 @@ body.locked{height:100vh;overflow:hidden}
 <div class="script" style="font-size:30px">Thư mời</div>
 <button class="btn" id="open" type="button">MỞ THƯ</button>
 </section>
-
-<button class="snd" id="snd" type="button" aria-label="Bật/tắt nhạc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17607f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><g class="o"><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></g><g class="x"><path d="M16 9l5 6M21 9l-5 6"/></g></svg></button>
 
 <main class="wrap">
 <header class="rv" style="position:relative;width:100%;padding:8px 0">
@@ -161,66 +152,8 @@ body.locked{height:100vh;overflow:hidden}
   },{threshold:.18}) : null;
   function watch(){els.forEach(function(el,i){ if(io){el.style.transitionDelay=(i%2?.08:0)+'s';io.observe(el);} else el.classList.add('in'); });}
 
-  /* Nhạc nền YouTube: nạp sẵn video ở chế độ tắt tiếng ngay khi mở trang (trình duyệt luôn cho phép),
-     rồi khi khách bấm "MỞ THIỆP" mới bật tiếng. Cách này không bị chặn tự phát. */
-  var VID='TYry8SmbwBo',wanted=false,playing=false,failTimer,
-      sndBtn=document.getElementById('snd'),toast=document.getElementById('toast');
-  var mus=document.createElement('div');
-  mus.setAttribute('aria-hidden','true');
-  mus.style.cssText='position:fixed;right:0;bottom:0;width:200px;height:200px;opacity:.01;pointer-events:none;overflow:hidden;z-index:-1';
-  var q='autoplay=1&mute=1&loop=1&playlist='+VID+'&playsinline=1&controls=0&rel=0&enablejsapi=1';
-  if(location.protocol.indexOf('http')===0)q+='&origin='+encodeURIComponent(location.origin);
-  mus.innerHTML='<iframe id="yt" src="https://www.youtube.com/embed/'+VID+'?'+q+'" title="Nhạc nền - Quiet Morning" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0"></iframe>';
-  document.body.appendChild(mus);
-  var yt=document.getElementById('yt');
-  function cmd(f,args){
-    try{yt.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:args||[]}),'*');}catch(e){}
-  }
-  function showToast(msg){
-    if(!wanted)return;
-    if(msg)toast.firstChild.textContent=msg;
-    toast.classList.add('show');
-  }
-  document.getElementById('toastx').addEventListener('click',function(){toast.classList.remove('show');});
-  /* nhận trạng thái từ trình phát */
-  yt.addEventListener('load',function(){
-    try{yt.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*');}catch(e){}
-  });
-  addEventListener('message',function(e){
-    if(e.source!==yt.contentWindow||typeof e.data!=='string')return;
-    var d;try{d=JSON.parse(e.data);}catch(x){return;}
-    var st=null;
-    if(d.event==='onStateChange')st=d.info;
-    else if(d.event==='infoDelivery'&&d.info&&typeof d.info.playerState==='number')st=d.info.playerState;
-    if(d.event==='onError'){showToast('YouTube không cho phát video này khi nhúng vào thiệp.');return;}
-    if(st===null)return;
-    playing=(st===1);
-    if(playing&&wanted)toast.classList.remove('show');
-    if(st===0&&wanted)startMusic();
-  });
-  /* bật tiếng: gửi lệnh nhiều lần để chắc chắn trình phát đã nhận */
-  function startMusic(){
-    var go=function(){cmd('setVolume',[100]);cmd('unMute');cmd('playVideo');};
-    go();setTimeout(go,600);setTimeout(go,1800);
-  }
-  function setSound(on){
-    wanted=on;
-    sndBtn.classList.toggle('off',!on);
-    clearTimeout(failTimer);
-    if(on){
-      startMusic();
-      failTimer=setTimeout(function(){if(!playing)showToast('Trình duyệt này chưa phát được nhạc nền.');},7000);
-    }else{
-      toast.classList.remove('show');
-      cmd('pauseVideo');
-    }
-  }
-  sndBtn.addEventListener('click',function(){setSound(!wanted);});
-
   var cover=document.getElementById('cover'),env=document.getElementById('env');
   document.getElementById('open').addEventListener('click',function(){
-    sndBtn.classList.add('show');
-    setSound(true);
     env.classList.add('open');
     setTimeout(function(){
       cover.classList.add('gone');
